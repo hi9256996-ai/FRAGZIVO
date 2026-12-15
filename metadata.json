@@ -1,0 +1,8 @@
+{
+  "name": "FRAGZIVO",
+  "description": "Create. Connect. Earn. Grow. A gaming creator service marketplace connecting YouTubers, streamers, esports teams, designers, and video editors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

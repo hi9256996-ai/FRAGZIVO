@@ -1,0 +1,401 @@
+{
+  "entities": {
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Private user account profile and role record with PII isolated from public reads.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "role": { "type": "string", "enum": ["customer", "seller", "super_admin", "admin", "moderator", "support"] },
+        "isVerified": { "type": "boolean" },
+        "isSuspended": { "type": "boolean" },
+        "bio": { "type": "string", "maxLength": 500 },
+        "savedServiceIds": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "isVerified", "isSuspended", "createdAt", "updatedAt"]
+    },
+    "SellerProfile": {
+      "title": "SellerProfile",
+      "description": "Public gaming creator profile showcase.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "handle": { "type": "string", "minLength": 2, "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "headline": { "type": "string", "maxLength": 140 },
+        "bio": { "type": "string", "maxLength": 1200 },
+        "skills": { "type": "array" },
+        "experienceYears": { "type": "number" },
+        "avatarUrl": { "type": "string", "maxLength": 500 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "isVerified": { "type": "boolean" },
+        "ratingAverage": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "completedOrders": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "displayName", "handle", "bio", "isVerified", "createdAt", "updatedAt"]
+    },
+    "PortfolioSample": {
+      "title": "PortfolioSample",
+      "description": "Genuine seller-uploaded portfolio sample metadata linked to Firebase Storage.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "title": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "serviceId": { "type": "string", "maxLength": 128 },
+        "serviceTitle": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "imageUrl": { "type": "string", "minLength": 8, "maxLength": 1000 },
+        "storagePath": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "fileSize": { "type": "number" },
+        "mimeType": { "type": "string", "enum": ["image/jpeg", "image/png", "image/webp"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "title", "description", "imageUrl", "storagePath", "fileSize", "mimeType", "createdAt", "updatedAt"]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Dynamic gaming creator service category managed by Super Admin.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 400 },
+        "icon": { "type": "string", "maxLength": 40 },
+        "coverUrl": { "type": "string", "maxLength": 500 },
+        "displayOrder": { "type": "number" },
+        "isEnabled": { "type": "boolean" },
+        "isArchived": { "type": "boolean" },
+        "subcategories": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "description", "displayOrder", "isEnabled", "isArchived", "createdAt", "updatedAt"]
+    },
+    "ServiceListing": {
+      "title": "ServiceListing",
+      "description": "Digital creative service published by a seller, with future-ready pricing fields kept hidden while monetization is disabled.",
+      "type": "object",
+      "properties": {
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "sellerVerified": { "type": "boolean" },
+        "categoryId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "minLength": 8, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 20, "maxLength": 2500 },
+        "pricingType": { "type": "string", "enum": ["fixed", "starting_from"] },
+        "basePrice": { "type": "number" },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR", "USD"] },
+        "deliveryDays": { "type": "number" },
+        "revisionCount": { "type": "number" },
+        "revisionLimit": { "type": "number" },
+        "packageDescription": { "type": "string", "minLength": 10, "maxLength": 1000 },
+        "optionalAdditionalServices": { "type": "array" },
+        "status": { "type": "string", "enum": ["published", "paused", "archived"] },
+        "isFeatured": { "type": "boolean" },
+        "featuredOrder": { "type": "number" },
+        "featuredBadge": { "type": "string", "maxLength": 40 },
+        "thumbnailUrl": { "type": "string", "maxLength": 500 },
+        "deliverables": { "type": "array" },
+        "ratingAverage": { "type": "number" },
+        "reviewCount": { "type": "number" },
+        "orderCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "sellerName", "categoryId", "categoryName", "title", "description", "pricingType", "basePrice", "price", "currency", "deliveryDays", "revisionCount", "revisionLimit", "packageDescription", "status", "isFeatured", "createdAt", "updatedAt"]
+    },
+    "MarketplaceOrder": {
+      "title": "MarketplaceOrder",
+      "description": "Service order record with immutable commission and policy snapshots.",
+      "type": "object",
+      "properties": {
+        "orderCode": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "customerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerName": { "type": "string", "maxLength": 80 },
+        "serviceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceTitleSnapshot": { "type": "string", "maxLength": 140 },
+        "agreedPrice": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR", "USD"] },
+        "requirements": { "type": "string", "minLength": 10, "maxLength": 3000 },
+        "deadlineIso": { "type": "string", "maxLength": 40 },
+        "revisionLimit": { "type": "number" },
+        "revisionsUsed": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "accepted", "rejected", "in_progress", "work_submitted", "revision_requested", "completed", "cancelled", "disputed"] },
+        "paymentArrangementStatus": { "type": "string", "enum": ["external_unarranged", "external_agreed", "external_marked_paid", "platform_disabled"] },
+        "deliveryNote": { "type": "string", "maxLength": 1500 },
+        "deliveryUrl": { "type": "string", "maxLength": 500 },
+        "cancellationReason": { "type": "string", "maxLength": 500 },
+        "commissionSnapshot": { "type": "object" },
+        "policySnapshot": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderCode", "customerId", "customerName", "sellerId", "sellerName", "serviceId", "serviceTitleSnapshot", "agreedPrice", "currency", "requirements", "deadlineIso", "revisionLimit", "revisionsUsed", "status", "paymentArrangementStatus", "commissionSnapshot", "createdAt", "updatedAt"]
+    },
+    "OrderMessage": {
+      "title": "OrderMessage",
+      "description": "Order-specific message between customer, seller, or admin.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderName": { "type": "string", "maxLength": 80 },
+        "senderRole": { "type": "string", "enum": ["customer", "seller", "super_admin"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "attachmentLabel": { "type": "string", "maxLength": 120 },
+        "attachmentUrl": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "senderId", "senderName", "senderRole", "text", "createdAt"]
+    },
+    "OrderEvent": {
+      "title": "OrderEvent",
+      "description": "Append-only lifecycle event on an order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "maxLength": 80 },
+        "eventType": { "type": "string", "maxLength": 60 },
+        "note": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "actorId", "actorName", "eventType", "note", "createdAt"]
+    },
+    "ServiceReview": {
+      "title": "ServiceReview",
+      "description": "Verified customer review tied to a completed order.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "serviceId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "isHidden": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "serviceId", "sellerId", "customerId", "customerName", "rating", "comment", "isHidden", "createdAt"]
+    },
+    "OrderDispute": {
+      "title": "OrderDispute",
+      "description": "Dispute record for order review and resolution.",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderCode": { "type": "string", "maxLength": 40 },
+        "openedById": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "openedByName": { "type": "string", "maxLength": 80 },
+        "customerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "reason": { "type": "string", "minLength": 10, "maxLength": 1200 },
+        "evidenceNote": { "type": "string", "maxLength": 1200 },
+        "status": { "type": "string", "enum": ["open", "under_review", "resolved", "closed"] },
+        "resolutionNote": { "type": "string", "maxLength": 1200 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "orderCode", "openedById", "openedByName", "customerId", "sellerId", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformAnnouncement": {
+      "title": "PlatformAnnouncement",
+      "description": "Broadcast announcement created by Super Admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "type": { "type": "string", "enum": ["general", "important", "maintenance", "new_feature", "policy", "seller", "customer", "payment", "commission", "security"] },
+        "audience": { "type": "string", "enum": ["all", "customers", "sellers", "verified_sellers", "selected"] },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isPinned": { "type": "boolean" },
+        "showOnHomepage": { "type": "boolean" },
+        "showInDashboard": { "type": "boolean" },
+        "scheduledFor": { "type": "string", "maxLength": 40 },
+        "expiresAt": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "type", "audience", "status", "isPinned", "showOnHomepage", "showInDashboard", "createdBy", "createdAt", "updatedAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app and push notification log entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "audience": { "type": "string", "enum": ["all", "customers", "sellers", "verified_sellers", "selected"] },
+        "title": { "type": "string", "minLength": 3, "maxLength": 140 },
+        "message": { "type": "string", "minLength": 3, "maxLength": 800 },
+        "type": { "type": "string", "maxLength": 40 },
+        "priority": { "type": "string", "enum": ["normal", "high", "urgent"] },
+        "isRead": { "type": "boolean" },
+        "actionUrl": { "type": "string", "maxLength": 200 },
+        "sentBy": { "type": "string", "maxLength": 128 },
+        "recipientCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "audience", "title", "message", "type", "priority", "isRead", "sentBy", "createdAt"]
+    },
+    "SupportTicket": {
+      "title": "SupportTicket",
+      "description": "Support ticket submitted by customers or sellers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "userName": { "type": "string", "maxLength": 80 },
+        "userRole": { "type": "string", "enum": ["customer", "seller", "super_admin"] },
+        "subject": { "type": "string", "minLength": 4, "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 60 },
+        "message": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["open", "in_progress", "resolved"] },
+        "adminReply": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "userRole", "subject", "category", "message", "status", "createdAt", "updatedAt"]
+    },
+    "PlatformConfigDoc": {
+      "title": "PlatformConfigDoc",
+      "description": "Super Admin configuration document for site settings, controls, commission, payments, memberships, and ads.",
+      "type": "object",
+      "properties": {
+        "configKey": { "type": "string", "maxLength": 60, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "payload": { "type": "object" },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["configKey", "payload", "updatedBy", "updatedAt"]
+    },
+    "AdminAuditLog": {
+      "title": "AdminAuditLog",
+      "description": "Immutable audit record of Super Admin platform actions.",
+      "type": "object",
+      "properties": {
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "action": { "type": "string", "maxLength": 80 },
+        "targetType": { "type": "string", "maxLength": 60 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorId", "actorEmail", "action", "targetType", "targetId", "summary", "createdAt"]
+    },
+    "AdminRegistryEntry": {
+      "title": "AdminRegistryEntry",
+      "description": "Trusted admin role assignment record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["super_admin", "admin", "moderator", "support"] },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "grantedBy", "createdAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Server-verified future payment ledger entry. Locked to read-only for participants and server-only writes while payments are disabled.",
+      "type": "object",
+      "properties": {
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "orderId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sellerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "provider": { "type": "string", "enum": ["upi_intent", "provider_qr", "payment_gateway"] },
+        "status": { "type": "string", "enum": ["initiated", "pending_verification", "verified", "failed", "refunded"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["INR", "USD"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["idempotencyKey", "orderId", "customerId", "sellerId", "provider", "status", "amount", "currency", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Private user accounts and PII restricted to owner or Super Admin."
+    },
+    "/sellerProfiles/{sellerId}": {
+      "schema": { "$ref": "#/entities/SellerProfile" },
+      "description": "Public gaming creator profiles."
+    },
+    "/portfolioItems/{itemId}": {
+      "schema": { "$ref": "#/entities/PortfolioSample" },
+      "description": "Genuine seller-uploaded portfolio samples backed by Firebase Storage."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ServiceCategory" },
+      "description": "Dynamic gaming service categories and subcategories."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/ServiceListing" },
+      "description": "Seller service listings with private future-ready pricing fields."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketplaceOrder" },
+      "description": "Customer-to-seller orders with immutable commission and policy snapshots."
+    },
+    "/orders/{orderId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/OrderMessage" },
+      "description": "Order-specific chat messages gated by parent order participants."
+    },
+    "/orders/{orderId}/events/{eventId}": {
+      "schema": { "$ref": "#/entities/OrderEvent" },
+      "description": "Append-only order lifecycle events gated by parent order participants."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ServiceReview" },
+      "description": "Verified service reviews tied to completed orders."
+    },
+    "/disputes/{disputeId}": {
+      "schema": { "$ref": "#/entities/OrderDispute" },
+      "description": "Order dispute cases and admin resolution notes."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/PlatformAnnouncement" },
+      "description": "Platform-wide and targeted announcements."
+    },
+    "/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "In-app and push notification records."
+    },
+    "/supportTickets/{ticketId}": {
+      "schema": { "$ref": "#/entities/SupportTicket" },
+      "description": "Customer and seller support tickets."
+    },
+    "/platformConfig/{configId}": {
+      "schema": { "$ref": "#/entities/PlatformConfigDoc" },
+      "description": "Global platform configuration controlled by Super Admin."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AdminAuditLog" },
+      "description": "Immutable Super Admin audit trail."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRegistryEntry" },
+      "description": "Trusted admin role assignments."
+    },
+    "/paymentTransactions/{txId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Server-verified payment records (client writes permanently blocked)."
+    }
+  }
+}
